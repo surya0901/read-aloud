@@ -64,5 +64,5 @@ test/           23 tests
 
 - Voices depend on the device. A phone may offer dozens, a Linux desktop a handful of robotic ones.
 - The abbreviation list is English. Other languages split on the segmenter's rules alone.
-- The automated tests use the fake engine. Real voices were not part of the test run, so behaviour on a given phone and voice is worth a quick listen.
+- The automated tests use the fake engine. With a real voice it has only been checked in desktop Chrome, where the highlight moved on from sentence to sentence as expected. Other browsers and phones are worth a quick listen.
 - Pausing restarts the current sentence instead of continuing mid-word.
