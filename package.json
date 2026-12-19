@@ -1,0 +1,11 @@
+{
+  "name": "read-aloud",
+  "version": "1.0.0",
+  "description": "Reads text aloud with the browser's own voices, one sentence at a time, highlighting as it goes",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

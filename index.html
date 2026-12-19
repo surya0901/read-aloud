@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14161a" />
+    <title>Read aloud</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6v4h2.5L9 13V3L5.5 6z' fill='%23e8b65a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Read aloud</h1>
+        <p id="summary" class="summary"></p>
+      </header>
+
+      <!-- Two views of the same text: a box to type in, and the same words as
+           sentences you can tap while it reads. Only one shows at a time. -->
+      <textarea id="input" aria-label="Text to read" spellcheck="false" placeholder="Paste or type something to hear it read back."></textarea>
+      <div id="reading" class="reading" hidden aria-label="Text being read. Tap a sentence to jump to it."></div>
+
+      <p id="notice" class="notice" role="status"></p>
+
+      <div class="transport">
+        <button id="back" type="button" class="round" aria-label="Previous sentence">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M19 6l-9 6 9 6z" /></svg>
+        </button>
+        <button id="play" type="button" class="round big" aria-label="Play">
+          <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5v14M16 5v14" /></svg>
+        </button>
+        <button id="next" type="button" class="round" aria-label="Next sentence">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M5 6l9 6-9 6z" /></svg>
+        </button>
+        <button id="edit" type="button" class="text" hidden>Edit text</button>
+      </div>
+      <progress id="progress" value="0" max="1" aria-label="Progress through the text"></progress>
+
+      <div class="settings">
+        <label class="wide">
+          Voice
+          <select id="voice"></select>
+        </label>
+        <label>
+          <span>Speed <output id="rate-out">1×</output></span>
+          <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </label>
+        <label>
+          <span>Pitch <output id="pitch-out">1</output></span>
+          <input id="pitch" type="range" min="0.5" max="1.5" step="0.1" value="1" />
+        </label>
+      </div>
+    </main>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
